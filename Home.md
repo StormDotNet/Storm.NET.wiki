@@ -19,7 +19,7 @@ In a classical event driven data model, a modification of **Input** raises a cha
   * **B**
     * **Ouput**
 
-**Output** is raise two update event with an intermediate incoherent state.
+**Output** will raise two update event with an intermediate incoherent state.
 
 The *Storm.Net* library is a reactive data model where the updates events are raised only when all dependency are up to date and consequently, without intermediate incoherent state.
 
