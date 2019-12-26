@@ -1,9 +1,8 @@
-# Storm.NET
-# Simple Topologically Ordered Reactive Model
+# Storm.NET - Simple Topologically Ordered Reactive Model
 
 ## Introduction
 
-### The diamond dependency diagram.
+### The diamond dependency diagram problem.
 
 In the following dependency diagram there is four nodes:
 1. **Input** represent the user input.
