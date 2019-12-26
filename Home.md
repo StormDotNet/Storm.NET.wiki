@@ -4,7 +4,7 @@
 
 ### The diamond dependency diagram problem.
 
-In the following dependency diagram there is four nodes:
+In the diamond dependency diagram there are four nodes:
 1. **Input** represent the user input.
 2. **A** is a transformation of **Input**.
 3. **B** is also a transformation of **Input**.
@@ -12,28 +12,28 @@ In the following dependency diagram there is four nodes:
 
 ![2019-12-26_13h35_08](https://user-images.githubusercontent.com/9695349/71476317-bae7c680-27e4-11ea-863e-e909b8ce3765.png)
 
-In a classical event driven data model, a modification of **Input** raises a chain of update events, in a deep first pattern:
+In a classical event driven data model, a modification of **Input** raises a chain of `update` events, in a deep first pattern:
 * **Input**
   * **A**
     * **Ouput**
   * **B**
     * **Ouput**
 
-**Output** will raise two update event with an intermediate incoherent state.
+**Output** will raise two `update` events with an intermediate incoherent state.
 
-The *Storm.Net* library is a reactive data model where the updates events are raised only when all dependency are up to date and consequently, without intermediate incoherent state.
+The *Storm.Net* library is a reactive data model where the `update` events are raised only when all dependencies are up to date and consequently, without intermediate incoherent state.
 
-To achieve this, the update is performed by a two-passes event notification.
+To achieve this, the `update` event is split in two events:
 * `EnterUpdate` To notify an incoming update.
 * `LeaveUpdate` To notify the update finalization.
 
 This allow the implementation to count the updating dependencies.
 
 In the diamond dependency diagram, the **Output** node will receive two `EnterUpdate` events then two `LeaveUpdate` events:
-* `EnterUpdate` from *A*. **Output** count 1 incoming update. And raise an unique `EnterUpdate` event to it's listener.
-* `EnterUpdate` from *B*. **Output** count 2 incoming update.
-* `LeaveUpdate` from *A*. **Output** count 1 remaining update finalization.
-* `LeaveUpdate` from *B*. **Output** count 1 remaining update finalization. Then evaluate on it's updated dependencies and raise an unique `LeaveUpdate` event to it's listener.
+1. `EnterUpdate` from *A*. **Output** count 1 incoming update. And raise an unique `EnterUpdate` event to it's listener.
+2. `EnterUpdate` from *B*. **Output** count 2 incoming update.
+3. `LeaveUpdate` from *A*. **Output** count 1 remaining update finalization.
+4. `LeaveUpdate` from *B*. **Output** count 0 remaining update finalization. **Ouput** value is then evaluated on it's updated dependencies and raise an unique `LeaveUpdate` event to it's listener.
 
 Using the *Storm.Net* library, an implementation of the diamond dependency diagram below may be:
 ```C#
@@ -47,4 +47,4 @@ var b = Storm.Func.Create(input, bValue => bValue % 2); // b store the remainder
 var output = Storm.Func.Create(a, b, (aValue, bValue) => aValue * 2 + bValue); // output store the same value as input
 ```
 
-While **input** is updated, **output** will only raise one **EnterUpdate/LeaveUpdate** event notification.
+When **input** is updated, **output** will only raise one **EnterUpdate/LeaveUpdate** event notification.
