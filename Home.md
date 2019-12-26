@@ -27,11 +27,13 @@ To achieve this, the update is performed by a two-passes event notification.
 * `EnterUpdate` To notify an incoming update.
 * `LeaveUpdate` To notify the update finalization.
 
-In this pattern, the **Output** node will receive two `EnterUpdate` events then two `LeaveUpdate` events:
+This allow the implementation to count the updating dependencies.
+
+In the diamond dependency diagram, the **Output** node will receive two `EnterUpdate` events then two `LeaveUpdate` events:
 * `EnterUpdate` from *A*. **Output** count 1 incoming update. And raise an unique `EnterUpdate` event to it's listener.
 * `EnterUpdate` from *B*. **Output** count 2 incoming update.
-* `LeaveUpdate` from *A*. **Output** count 1 update finalization.
-* `LeaveUpdate` from *B*. **Output** count 2 update finalization. And raise an unique `LeaveUpdate` event to it's listener.
+* `LeaveUpdate` from *A*. **Output** count 1 remaining update finalization.
+* `LeaveUpdate` from *B*. **Output** count 1 remaining update finalization. And raise an unique `LeaveUpdate` event to it's listener.
 
 Using the *Storm.Net* library, an implementation of the diamond dependency diagram below may be:
 ```C#
