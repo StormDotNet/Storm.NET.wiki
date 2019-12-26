@@ -1,4 +1,5 @@
-# Storm.NET - Simple Topologically Ordered Reactive Model
+# Storm.NET
+# Simple Topologically Ordered Reactive Model
 
 ## Introduction
 
