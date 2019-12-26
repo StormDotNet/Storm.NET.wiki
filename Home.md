@@ -21,6 +21,8 @@ In a classical event driven data model, a modification of **Input** raises a cha
 
 **Output** will raise two `update` events with an intermediate incoherent state.
 
+### The diamond dependency diagram solution.
+
 The *Storm.Net* library is a reactive data model where the `update` events are raised only when all dependencies are up to date and consequently, without intermediate incoherent state.
 
 To achieve this, the `update` event is split in two events:
