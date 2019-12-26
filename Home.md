@@ -12,14 +12,14 @@ In the following dependency diagram there is four nodes:
 
 ![2019-12-26_13h35_08](https://user-images.githubusercontent.com/9695349/71476317-bae7c680-27e4-11ea-863e-e909b8ce3765.png)
 
-In a classical event driven data model, a modification of **Input** raises a chain of input events, in a deep first pattern:
+In a classical event driven data model, a modification of **Input** raises a chain of update events, in a deep first pattern:
 * **Input**
   * **A**
     * **Ouput**
   * **B**
     * **Ouput**
 
-**Output** is updated twice with an intermediate incoherent state.
+**Output** is raise two update event with an intermediate incoherent state.
 
 The *Storm.Net* library is a reactive data model where the updates events are raised with frugality and without intermediate incoherent state.
 
