@@ -33,7 +33,7 @@ In the diamond dependency diagram, the **Output** node will receive two `EnterUp
 * `EnterUpdate` from *A*. **Output** count 1 incoming update. And raise an unique `EnterUpdate` event to it's listener.
 * `EnterUpdate` from *B*. **Output** count 2 incoming update.
 * `LeaveUpdate` from *A*. **Output** count 1 remaining update finalization.
-* `LeaveUpdate` from *B*. **Output** count 1 remaining update finalization. And raise an unique `LeaveUpdate` event to it's listener.
+* `LeaveUpdate` from *B*. **Output** count 1 remaining update finalization. Then evaluate on it's updated dependencies and raise an unique `LeaveUpdate` event to it's listener.
 
 Using the *Storm.Net* library, an implementation of the diamond dependency diagram below may be:
 ```C#
